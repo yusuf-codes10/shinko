@@ -18,39 +18,54 @@ const handleLogout = async () => {
 </script>
 
 <template>
-  <nav class="bg-bg-base flex sticky top-0 w-full justify-between items-center z-50 px-6 py-2">
-    <RouterLink :to="{ name: 'Home' }">
-      <div class="inline-flex">
+  <nav
+    class="bg-bg-base sticky top-0 z-50 flex w-full items-center justify-between gap-3 px-3 py-2 sm:px-6"
+  >
+    <RouterLink :to="{ name: 'Home' }" class="shrink-0">
+      <div class="flex items-center gap-2">
         <ShinkoLogo :width="'40px'" />
-        <h1
-          class="font-display font-semibold text-text-primary leading-none tracking-tight"
-          style="font-size: clamp(1rem, 3vw, 2rem)"
+        <span
+          class="font-display text-text-primary text-xl leading-none font-semibold tracking-tight sm:text-3xl"
         >
           shinko
-        </h1>
+        </span>
       </div>
     </RouterLink>
-    <div class="flex justify-between gap-2">
-      <div>
-        <a href="https://github.com/yusuf-codes10/shinko">
-          <i class="fa-brands fa-github cursor-pointer"></i>
-        </a>
-      </div>
-      <div>
-        <i
-          v-if="themeStore.light"
-          @click="themeStore.toggleTheme"
-          class="fa-solid fa-moon cursor-pointer"
-        ></i>
-        <i v-else @click="themeStore.toggleTheme" class="fa-solid fa-sun cursor-pointer"></i>
-      </div>
-      <div v-if="isLoggedIn" class="flex justify-between gap-2">
-        <RouterLink :to="`/${user?.username}`">
-          <h2 class="cursor-pointer">{{ user?.username }}</h2>
+
+    <div class="flex min-w-0 items-center gap-1 sm:gap-3">
+      <a
+        href="https://github.com/yusuf-codes10/shinko"
+        aria-label="GitHub repository"
+        class="inline-flex size-9 shrink-0 items-center justify-center"
+      >
+        <i class="fa-brands fa-github"></i>
+      </a>
+
+      <button
+        type="button"
+        @click="themeStore.toggleTheme"
+        aria-label="Toggle theme"
+        class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center"
+      >
+        <i :class="themeStore.light ? 'fa-solid fa-moon' : 'fa-solid fa-sun'"></i>
+      </button>
+
+      <template v-if="isLoggedIn">
+        <RouterLink :to="`/${user?.username}`" class="min-w-0">
+          <span class="block max-w-24 truncate sm:max-w-48">{{ user?.username }}</span>
         </RouterLink>
-        <button class="cursor-pointer" @click="handleLogout">logout</button>
-      </div>
-      <RouterLink v-else :to="{ name: 'Register' }">
+        <button
+          type="button"
+          class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center sm:w-auto"
+          aria-label="Log out"
+          @click="handleLogout"
+        >
+          <i class="fa-solid fa-right-from-bracket sm:hidden"></i>
+          <span class="hidden sm:inline">logout</span>
+        </button>
+      </template>
+
+      <RouterLink v-else :to="{ name: 'Register' }" class="shrink-0">
         <KanButton :btnTitle="'Log In'" type="submit" />
       </RouterLink>
     </div>
