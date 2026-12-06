@@ -11,7 +11,7 @@ import GhostButton from '@/components/ui/GhostButton.vue'
 const projects = ref([])
 const loading = ref(false)
 const isModalOpen = ref(false)
-const isToDelete = ref(false)
+const projectToDelete = ref(null)
 const name = ref('')
 const description = ref('')
 const authStore = useAuthStore()
@@ -46,12 +46,29 @@ const createNewProject = async () => {
 }
 
 // show the confirmation modal
-const showDeleteModal = () => {
-  isToDelete.value = !isToDelete.value
+const openDeleteModal = (project) => {
+  projectToDelete.value = project
+}
+
+const closeDeleteModal = () => {
+  projectToDelete.value = null
 }
 
 // delete request
-const deleteProject = async () => {}
+const deleteProject = async () => {
+  if (!projectToDelete.value) return
+  const { id } = projectToDelete.value
+  btnLaoding.value = true
+  try {
+    await api.delete(`/api/projects/${id}`)
+    projects.value = projects.value.filter((p) => p.id !== id)
+    closeDeleteModal()
+  } catch (error) {
+    console.log(error)
+  } finally {
+    btnLaoding.value = false
+  }
+}
 
 const toggleModal = () => {
   isModalOpen.value = !isModalOpen.value
@@ -103,12 +120,13 @@ onMounted(() => {
     </KanModal>
 
     <!-- confirm delete modal -->
-    <KanModal :isOpen="isToDelete" @close="showDeleteModal">
-      <div class="flex flex-col gap-1.5">
-        <h1>Are you sure you want to delete this project?</h1>
+    <KanModal :isOpen="!!projectToDelete" @close="closeDeleteModal">
+      <div class="flex flex-col gap-3">
+        <h1>Delete "{{ projectToDelete?.name }}"?</h1>
+        <p class="text-sm text-text-secondary">This also deletes its tasks and can't be undone.</p>
         <div class="flex justify-between items-center gap-2">
-          <KanButton :loading="btnLaoding" @click="deleteProject" :btnTitle="'Confirm'" />
-          <GhostButton @click="showDeleteModal" :btnTitle="'Cancel'" />
+          <KanButton :loading="btnLaoding" @click="deleteProject" :btnTitle="'Delete'" />
+          <GhostButton @click="closeDeleteModal" :btnTitle="'Cancel'" />
         </div>
       </div>
     </KanModal>
@@ -120,7 +138,7 @@ onMounted(() => {
       v-else
       @click="console.log(project.updated_at)"
       v-for="project in projects"
-      @delete="showDeleteModal"
+      @delete="openDeleteModal"
       :key="project.id"
       :id="project.id"
       :name="project.name"
