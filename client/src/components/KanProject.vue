@@ -44,12 +44,6 @@ const isProjectCompleted = computed(() => props.allTasks === props.completedTask
 </script>
 
 <template>
-  <!-- <div class="p-4 m-4 bg-bg-raised">
-    <h1>
-      <RouterLink :to="{ name: 'Kanban', params: { id: props.id } }">{{ props.name }}</RouterLink>
-    </h1>
-    <p>{{ props.description }}</p>
-  </div> -->
   <div
     class="group relative bg-bg-raised border border-bg-border rounded-card p-5 flex flex-col gap-4 hover:border-accent/40 hover:shadow-accent transition-all duration-200 cursor-pointer overflow-hidden"
   >
@@ -122,12 +116,21 @@ const isProjectCompleted = computed(() => props.allTasks === props.completedTask
 
     <!-- Footer -->
     <div class="flex items-center justify-between pt-1 border-t border-bg-border">
-      <div class="flex -space-x-2">
+      <div class="flex justify-center items-center gap-2">
         <div
           class="w-6 h-6 rounded-full bg-info/20 border-2 border-bg-surface flex items-center justify-center text-info text-[9px] font-bold"
         >
           AM
         </div>
+        <button
+          @click="emit('delete')"
+          class="opacity-0 group-hover:opacity-100 transition-opacity duration-150 shrink-0 mt-0.5"
+          aria-label="Delete task"
+        >
+          <i
+            class="fa-solid fa-trash text-text-muted hover:text-danger text-xs cursor-pointer transition-colors"
+          />
+        </button>
       </div>
       <span class="text-text-muted text-xs font-mono">{{ timeAgo }} ago</span>
     </div>
