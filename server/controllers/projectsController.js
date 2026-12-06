@@ -58,12 +58,13 @@ export const getCompletedTasksCount = async (req, res) => {
 
 export const deleteProject = async (req, res, next) => {
   const projectId = req.params.id;
+  const userId = req.user.id;
   try {
     const result = await pool.query(
       `DELETE
        FROM project p
-       WHERE p.id = $1`,
-      [projectId],
+       WHERE p.id = $1 AND p.user_id = $2`,
+      [projectId, userId],
     );
 
     // checking if the project deleted or not
