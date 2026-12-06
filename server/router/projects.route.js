@@ -4,6 +4,7 @@ import {
   getAllUserProjects,
   createNewProject,
   getCompletedTasksCount,
+  deleteProject,
 } from "../controllers/projectsController.js";
 
 const router = express.Router();
@@ -18,6 +19,6 @@ router.post("/", authMw, createNewProject);
 router.get("/:id/count", authMw, getCompletedTasksCount);
 
 // delete a project
-router.delete("/:id", authMw);
+router.delete("/:id", authMw, deleteProject);
 
 export default router;

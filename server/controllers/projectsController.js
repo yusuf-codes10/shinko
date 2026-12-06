@@ -55,3 +55,24 @@ export const getCompletedTasksCount = async (req, res) => {
   const count = await countCompletedTasksByProject(userId, id);
   res.json({ count });
 };
+
+export const deleteProject = async (req, res, next) => {
+  const projectId = req.params.id;
+  try {
+    const result = await pool.query(
+      `DELETE
+       FROM project p
+       WHERE p.id = $1`,
+      [projectId],
+    );
+
+    // checking if the project deleted or not
+    if (result.rowCount === 0) {
+      return res.status(404).json({ msg: "project not found" });
+    }
+    res.status(200).json({ msg: "project deleted!" });
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};
