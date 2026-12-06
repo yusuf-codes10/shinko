@@ -138,7 +138,7 @@ onMounted(() => {
       v-else
       @click="console.log(project.updated_at)"
       v-for="project in projects"
-      @delete="openDeleteModal"
+      @delete="openDeleteModal(project)"
       :key="project.id"
       :id="project.id"
       :name="project.name"
