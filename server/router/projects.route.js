@@ -17,4 +17,7 @@ router.post("/", authMw, createNewProject);
 // stats
 router.get("/:id/count", authMw, getCompletedTasksCount);
 
+// delete a project
+router.delete("/:id", authMw);
+
 export default router;
