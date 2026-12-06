@@ -132,7 +132,7 @@ const isSubmitDisabled = computed(() => !name.value.trim() || !category.value.tr
 </script>
 
 <template>
-  <div>
+  <div class="px-3 md:px-6">
     <header class="flex justify-end mb-4 mx-2">
       <KanButton @click="toggleModal" :btnTitle="'+New Task'" />
     </header>

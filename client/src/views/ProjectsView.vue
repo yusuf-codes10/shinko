@@ -64,7 +64,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl px-3 md:px-6">
     <KanModal :title="'Project'" :isOpen="isModalOpen" @close="toggleModal">
       <div class="flex flex-col gap-1.5">
         <label class="text-xs font-medium text-text-secondary">Project name</label>
