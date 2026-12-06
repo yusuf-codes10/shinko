@@ -10,6 +10,7 @@ import api from '@/services/api.js'
 const projects = ref([])
 const loading = ref(false)
 const isModalOpen = ref(false)
+const isToDelete = ref(false)
 const name = ref('')
 const description = ref('')
 const authStore = useAuthStore()
@@ -42,6 +43,14 @@ const createNewProject = async () => {
     btnLaoding.value = false
   }
 }
+
+// show the confirmation modal
+const showDeleteModal = () => {
+  isToDelete.value = !isToDelete.value
+}
+
+// delete request
+const deleteProject = async () => {}
 
 const toggleModal = () => {
   isModalOpen.value = !isModalOpen.value
@@ -99,6 +108,7 @@ onMounted(() => {
       v-else
       @click="console.log(project.updated_at)"
       v-for="project in projects"
+      @delete="showDeleteModal"
       :key="project.id"
       :id="project.id"
       :name="project.name"

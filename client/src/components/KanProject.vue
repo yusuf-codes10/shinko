@@ -30,6 +30,8 @@ const props = defineProps({
   },
 })
 
+const emit = defineEmits(['delete'])
+
 const progress = computed(() => {
   if (props.allTasks === 0) return 0
   return Math.round((props.completedTasks / props.allTasks) * 100)
