@@ -42,7 +42,9 @@ const timeAgo = computed(() => {
   return formatDistanceToNow(new Date(props.updatedAt), { addSuffix: true })
 })
 
-const isProjectCompleted = computed(() => props.allTasks === props.completedTasks)
+const isProjectCompleted = computed(
+  () => props.allTasks > 0 && props.allTasks === props.completedTasks,
+)
 </script>
 
 <template>
