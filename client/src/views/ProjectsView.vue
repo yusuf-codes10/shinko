@@ -100,6 +100,19 @@ onMounted(() => {
         />
       </div>
     </KanModal>
+
+    <!-- confirm delete modal -->
+    <KanModal :isOpen="isToDelete" @close="showDeleteModal">
+      <div class="flex flex-col gap-1.5">
+        <h1>Are you sure you want to delete this project?</h1>
+        <KanButton
+          :loading="btnLaoding"
+          :isDisabled="isSubmitDisabled"
+          @click="createNewProject"
+          :btnTitle="'Confirm'"
+        />
+      </div>
+    </KanModal>
     <AddNewProject @click="toggleModal" />
     <div v-if="loading">
       <h2>Loading...</h2>
