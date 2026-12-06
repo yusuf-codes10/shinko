@@ -6,6 +6,7 @@ import AddNewProject from '@/components/ui/AddNewProject.vue'
 import KanButton from '@/components/ui/KanButton.vue'
 import { useAuthStore } from '@/stores/authStore.js'
 import api from '@/services/api.js'
+import GhostButton from '@/components/ui/GhostButton.vue'
 
 const projects = ref([])
 const loading = ref(false)
@@ -105,12 +106,10 @@ onMounted(() => {
     <KanModal :isOpen="isToDelete" @close="showDeleteModal">
       <div class="flex flex-col gap-1.5">
         <h1>Are you sure you want to delete this project?</h1>
-        <KanButton
-          :loading="btnLaoding"
-          :isDisabled="isSubmitDisabled"
-          @click="createNewProject"
-          :btnTitle="'Confirm'"
-        />
+        <div class="flex justify-between items-center gap-2">
+          <KanButton :loading="btnLaoding" @click="deleteProject" :btnTitle="'Confirm'" />
+          <GhostButton @click="showDeleteModal" :btnTitle="'Cancel'" />
+        </div>
       </div>
     </KanModal>
     <AddNewProject @click="toggleModal" />
